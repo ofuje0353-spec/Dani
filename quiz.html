@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h2>📘 Quiz Setup</h2>
+
+    <p>• Upload PDF</p>
+    <p>• Choose question type</p>
+    <p>• Set timer (optional)</p>
+
+    <input type="file" id="pdfFile">
+
+    <input type="number" id="qCount" min="1" value="5">
+
+    <select id="qType">
+      <option value="mcq">MCQ Only</option>
+      <option value="theory">Theory Only</option>
+      <option value="both">MCQ + Theory</option>
+    </select>
+
+    <input type="number" id="timerMinutes" placeholder="Timer in minutes (optional)">
+
+    <button onclick="generateQuiz()">Generate Quiz</button>
+  </div>
+
+  <div id="progress" class="card hidden"></div>
+  <div id="timerBox" class="card hidden"></div>
+  <div id="quizArea"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

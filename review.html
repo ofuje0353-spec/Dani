@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="review"></div>
+
+<script>
+const q = JSON.parse(localStorage.getItem("questions"));
+const a = JSON.parse(localStorage.getItem("answers"));
+let score = 0;
+
+q.forEach((ques, i) => {
+  const correct = ques.match(/Answer:\s*(.*)/)?.[1]?.trim();
+  const user = a[i];
+
+  if (correct && user && correct.toLowerCase() === user.toLowerCase()) score++;
+
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `
+    <pre>${ques.replace(/Answer:.*/g,"")}</pre>
+    <p class="${user === correct ? 'correct' : 'wrong'}">Your Answer: ${user}</p>
+    <p class="correct">Correct Answer: ${correct}</p>
+  `;
+  review.appendChild(div);
+});
+
+const percent = Math.round((score / q.length) * 100);
+review.innerHTML =
+  `<div class="card">
+    <h2>🎯 Score: ${score}/${q.length}</h2>
+    <h3>📊 Accuracy: ${percent}%</h3>
+  </div>` + review.innerHTML;
+</script>
+
+</body>
+</html>
